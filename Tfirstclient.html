@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The First Client Playbook</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --primary: #0A0A0F;
+    --accent: #6C47FF;
+    --accent2: #FF6B35;
+    --accent3: #00D9A5;
+    --light-bg: #F8F7FF;
+    --card-bg: #FFFFFF;
+    --text: #1A1A2E;
+    --text-muted: #6B6B8A;
+    --border: #E8E6FF;
+    --gradient1: linear-gradient(135deg, #6C47FF 0%, #9B72FF 100%);
+    --gradient2: linear-gradient(135deg, #FF6B35 0%, #FF9A6C 100%);
+    --gradient3: linear-gradient(135deg, #00D9A5 0%, #00F0B5 100%);
+    --gradient-dark: linear-gradient(135deg, #0A0A0F 0%, #1a1a3e 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--light-bg);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ─── COVER PAGE ─── */
+  .cover {
+    background: var(--gradient-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(108,71,255,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,107,53,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover-badge {
+    background: rgba(108,71,255,0.2);
+    border: 1px solid rgba(108,71,255,0.5);
+    color: #9B72FF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 40px;
+    position: relative; z-index: 2;
+  }
+
+  .cover h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative; z-index: 2;
+  }
+
+  .cover h1 span {
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cover-sub {
+    font-size: 20px;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin: 0 auto 50px;
+    font-weight: 300;
+    position: relative; z-index: 2;
+  }
+
+  .cover-tagline {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 28px 40px;
+    max-width: 600px;
+    margin: 0 auto 50px;
+    position: relative; z-index: 2;
+  }
+
+  .cover-tagline p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.85);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    position: relative; z-index: 2;
+    flex-wrap: wrap;
+  }
+
+  .cover-stat {
+    text-align: center;
+  }
+
+  .cover-stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cover-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* ─── PAGE LAYOUT ─── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 60px;
+  }
+
+  @media (max-width: 700px) {
+    .page { padding: 50px 28px; }
+  }
+
+  /* ─── SECTION DIVIDER ─── */
+  .section-divider {
+    background: var(--gradient-dark);
+    padding: 70px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    page-break-before: always;
+  }
+
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(108,71,255,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .phase-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 16px;
+    position: relative; z-index: 2;
+  }
+
+  .phase-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(108,71,255,0.15);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .section-divider h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    color: #FFFFFF;
+    position: relative; z-index: 2;
+    line-height: 1.15;
+  }
+
+  .section-divider h2 span {
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-divider p {
+    color: rgba(255,255,255,0.55);
+    font-size: 16px;
+    margin-top: 14px;
+    position: relative; z-index: 2;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h2.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  h3.sub-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 36px 0 14px;
+  }
+
+  p { margin-bottom: 16px; color: #3A3A5A; }
+
+  /* ─── INTRO BOX ─── */
+  .intro-box {
+    background: var(--gradient1);
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 40px;
+    color: white;
+  }
+
+  .intro-box p {
+    color: rgba(255,255,255,0.9);
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .intro-box strong { color: white; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 20px rgba(108,71,255,0.06);
+  }
+
+  .card.accent-left {
+    border-left: 4px solid var(--accent);
+  }
+
+  .card.accent-orange {
+    border-left: 4px solid var(--accent2);
+  }
+
+  .card.accent-green {
+    border-left: 4px solid var(--accent3);
+  }
+
+  /* ─── ICON CARDS ─── */
+  .icon-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+  }
+
+  .icon-card {
+    background: white;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    text-align: center;
+    transition: transform 0.2s;
+    box-shadow: 0 2px 16px rgba(108,71,255,0.05);
+  }
+
+  .icon-card .icon {
+    width: 54px; height: 54px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 24px;
+  }
+
+  .icon-card h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .icon-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  /* ─── NICHE GRID ─── */
+  .niche-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .niche-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    box-shadow: 0 1px 8px rgba(108,71,255,0.04);
+  }
+
+  .niche-item .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gradient3);
+    flex-shrink: 0;
+  }
+
+  .avoid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .avoid-item {
+    background: #FFF5F2;
+    border: 1px solid #FFDDD4;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #8B3A2A;
+  }
+
+  .avoid-item .x {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  /* ─── CHECKLIST ─── */
+  .checklist {
+    list-style: none;
+    margin: 18px 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F0EEF8;
+    font-size: 14.5px;
+    color: #3A3A5A;
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .checklist li::before {
+    content: '';
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 2px;
+    background: white;
+  }
+
+  /* ─── CALLOUT BOXES ─── */
+  .callout {
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin: 28px 0;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .callout.tip {
+    background: rgba(108,71,255,0.07);
+    border: 1px solid rgba(108,71,255,0.2);
+  }
+
+  .callout.warning {
+    background: rgba(255,107,53,0.07);
+    border: 1px solid rgba(255,107,53,0.2);
+  }
+
+  .callout.success {
+    background: rgba(0,217,165,0.07);
+    border: 1px solid rgba(0,217,165,0.25);
+  }
+
+  .callout-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+
+  .callout p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .callout.tip p { color: #3D2B8A; }
+  .callout.warning p { color: #7A3B20; }
+  .callout.success p { color: #0A5E47; }
+
+  /* ─── EMAIL TEMPLATES ─── */
+  .email-card {
+    background: white;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin: 24px 0;
+    box-shadow: 0 4px 24px rgba(108,71,255,0.08);
+  }
+
+  .email-header {
+    background: var(--gradient-dark);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .email-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .email-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .email-header-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    margin-left: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .email-subject {
+    padding: 18px 24px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .email-subject-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .email-subject-line {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .email-body {
+    padding: 24px;
+    font-size: 14.5px;
+    color: #3A3A5A;
+    line-height: 1.75;
+  }
+
+  .email-body p { margin-bottom: 14px; }
+  .email-body p:last-child { margin: 0; }
+
+  /* ─── PRICING TABLE ─── */
+  .pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(108,71,255,0.08);
+  }
+
+  .pricing-table thead {
+    background: var(--gradient-dark);
+  }
+
+  .pricing-table thead th {
+    padding: 18px 20px;
+    text-align: left;
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .pricing-table tbody tr {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .pricing-table tbody tr:last-child { border: none; }
+  .pricing-table tbody tr:hover { background: var(--light-bg); }
+
+  .pricing-table tbody td {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  .pricing-table tbody td:first-child {
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .pricing-table tbody td:nth-child(2) {
+    font-weight: 700;
+    color: var(--accent3);
+    font-family: 'Space Grotesk', sans-serif;
+    white-space: nowrap;
+  }
+
+  /* ─── OBJECTIVES ─── */
+  .objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 28px 0;
+  }
+
+  .obj-card {
+    border-radius: 20px;
+    padding: 30px 24px;
+    text-align: center;
+  }
+
+  .obj-card:nth-child(1) { background: rgba(108,71,255,0.08); border: 1px solid rgba(108,71,255,0.2); }
+  .obj-card:nth-child(2) { background: rgba(255,107,53,0.08); border: 1px solid rgba(255,107,53,0.2); }
+  .obj-card:nth-child(3) { background: rgba(0,217,165,0.08); border: 1px solid rgba(0,217,165,0.25); }
+  .obj-card:nth-child(4) { background: rgba(255,200,0,0.08); border: 1px solid rgba(255,200,0,0.25); }
+
+  .obj-emoji { font-size: 36px; margin-bottom: 14px; }
+  .obj-title { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+  .obj-text { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── FOLLOW-UP SEQUENCE ─── */
+  .timeline {
+    position: relative;
+    padding: 10px 0;
+    margin: 24px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+    position: relative;
+  }
+
+  .timeline-dot {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: var(--gradient1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    font-family: 'Space Grotesk', sans-serif;
+    box-shadow: 0 4px 14px rgba(108,71,255,0.35);
+  }
+
+  .timeline-content {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    flex: 1;
+    box-shadow: 0 2px 10px rgba(108,71,255,0.05);
+  }
+
+  .timeline-content strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .timeline-content p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* ─── NUMBER STEPS ─── */
+  .steps {
+    counter-reset: steps;
+    margin: 24px 0;
+  }
+
+  .step {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px 22px 76px;
+    margin-bottom: 16px;
+    position: relative;
+    box-shadow: 0 2px 14px rgba(108,71,255,0.05);
+  }
+
+  .step::before {
+    counter-increment: steps;
+    content: counter(steps);
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--gradient1);
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    line-height: 36px;
+  }
+
+  .step strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .step p { font-size: 14px; color: var(--text-muted); margin: 0; }
+
+  /* ─── HIGHLIGHT QUOTE ─── */
+  .highlight-quote {
+    background: var(--gradient-dark);
+    border-radius: 20px;
+    padding: 40px 44px;
+    margin: 36px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .highlight-quote::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 20px;
+    font-size: 180px;
+    color: rgba(108,71,255,0.15);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .highlight-quote p {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.45;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .highlight-quote p span {
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─── BACK COVER ─── */
+  .back-cover {
+    background: var(--gradient-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 40px;
+    page-break-before: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .back-cover::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(108,71,255,0.2) 0%, transparent 65%);
+  }
+
+  .back-cover h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: 900;
+    color: white;
+    position: relative; z-index: 2;
+    margin-bottom: 20px;
+    line-height: 1.15;
+  }
+
+  .back-cover h2 span {
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .back-cover p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    max-width: 500px;
+    position: relative; z-index: 2;
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .back-cover-steps {
+    display: flex;
+    gap: 30px;
+    margin: 50px 0;
+    justify-content: center;
+    position: relative; z-index: 2;
+    flex-wrap: wrap;
+  }
+
+  .bcs {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 24px 28px;
+    text-align: left;
+    min-width: 170px;
+  }
+
+  .bcs-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .bcs-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ─── DIVIDER LINE ─── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(108,71,255,0.08);
+    border: 1px solid rgba(108,71,255,0.2);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    body { background: white; }
+    .cover, .back-cover, .section-divider { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .icon-card, .email-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ COVER ════════════════════ -->
+<div class="cover">
+  <div class="cover-badge">Anti-Gravity · The Complete Playbook</div>
+  <h1>The First Client<br><span>Playbook</span></h1>
+  <p class="cover-sub">A step-by-step system for landing your first paying client — even if you're starting from zero.</p>
+  <div class="cover-tagline">
+    <p>"Your first client isn't about revenue. It's about proof — proof that you can deliver, that businesses will say yes, and most importantly, proof to yourself that this is real."</p>
+  </div>
+  <div class="cover-stats">
+    <div class="cover-stat">
+      <div class="cover-stat-num">6</div>
+      <div class="cover-stat-label">Phases</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">$0</div>
+      <div class="cover-stat-label">Required Budget</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">MRR</div>
+      <div class="cover-stat-label">The End Goal</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ STRATEGY ════════════════════ -->
+<div class="page">
+  <div class="badge">The Core Strategy</div>
+  <h2 class="section-title">One Sentence That Changes Everything</h2>
+  <p>Before diving into the playbook, internalise this single idea. Every phase you're about to read flows directly from it.</p>
+
+  <div class="highlight-quote">
+    <p>Pick a <span>boring niche</span>, deliver something impressive for free, then grow the relationship into <span>monthly recurring revenue.</span></p>
+  </div>
+
+  <p>Most people get this backwards. They pitch first, build second, and wonder why nobody responds. This playbook flips the entire equation. You build first, give it away freely, and let the quality of your work do the selling. The result? Clients who feel like they already owe you — before you've asked for a single dollar.</p>
+
+  <div class="icon-card-grid">
+    <div class="icon-card">
+      <div class="icon" style="background:rgba(108,71,255,0.1);">🎯</div>
+      <h4>Niche Selection</h4>
+      <p>Find underserved markets where business owners are too busy to fix their own digital presence.</p>
+    </div>
+    <div class="icon-card">
+      <div class="icon" style="background:rgba(255,107,53,0.1);">🎁</div>
+      <h4>Free Deliverable</h4>
+      <p>Build something genuinely impressive — for free — before making any contact whatsoever.</p>
+    </div>
+    <div class="icon-card">
+      <div class="icon" style="background:rgba(0,217,165,0.1);">💰</div>
+      <h4>Recurring Revenue</h4>
+      <p>Turn the free relationship into predictable monthly income through affordable, sticky add-ons.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ PHASE 1 DIVIDER ════════════════════ -->
+<div class="section-divider">
+  <div class="phase-number">01</div>
+  <div class="phase-label">Phase One</div>
+  <h2>Pick Your<br><span>Niche</span></h2>
+  <p>The market you choose determines everything. Get this right and the rest becomes dramatically easier.</p>
+</div>
+
+<!-- ════════════════════ PHASE 1 CONTENT ════════════════════ -->
+<div class="page">
+  <div class="badge">Phase 1 · Niche Selection</div>
+  <h2 class="section-title">Why Niche Selection Is Everything</h2>
+  <p>Your choice of niche is the single biggest lever in this entire playbook. The right niche means hungry clients, low competition, and fast results. The wrong niche means months of grinding with nothing to show for it.</p>
+  <p>The criteria are simple: find industries where business owners are generating solid revenue but are completely underserved digitally. They're too busy running their operations to think about websites, SEO, or automation — and that gap is your entire opportunity.</p>
+
+  <h3 class="sub-title">❌ Avoid These Oversaturated Niches</h3>
+  <p>These industries are flooded with agencies and freelancers. Competition is fierce, business owners are skeptical, and standing out is an uphill battle. Steer clear, especially for your first client.</p>
+
+  <div class="avoid-grid">
+    <div class="avoid-item"><span class="x">✕</span> Dentists</div>
+    <div class="avoid-item"><span class="x">✕</span> Med Spas</div>
+    <div class="avoid-item"><span class="x">✕</span> Real Estate Agents</div>
+    <div class="avoid-item"><span class="x">✕</span> Gyms & Trainers</div>
+    <div class="avoid-item"><span class="x">✕</span> Chiropractors</div>
+    <div class="avoid-item"><span class="x">✕</span> Coaches & Creators</div>
+  </div>
+
+  <h3 class="sub-title">✅ Target These Boring, Profitable Niches</h3>
+  <p>These are the goldmines. Business owners in these categories are busy, not particularly tech-savvy, and rarely get approached by anyone with genuine digital expertise. That's your unfair advantage.</p>
+
+  <div class="niche-grid">
+    <div class="niche-item"><span class="dot"></span>Commercial Cleaning</div>
+    <div class="niche-item"><span class="dot"></span>HVAC & Plumbing</div>
+    <div class="niche-item"><span class="dot"></span>Landscaping & Tree Removal</div>
+    <div class="niche-item"><span class="dot"></span>Auto Detailing Shops</div>
+    <div class="niche-item"><span class="dot"></span>Pest Control</div>
+    <div class="niche-item"><span class="dot"></span>Fencing & Decking</div>
+    <div class="niche-item"><span class="dot"></span>Pool Maintenance</div>
+    <div class="niche-item"><span class="dot"></span>Junk Removal Services</div>
+    <div class="niche-item"><span class="dot"></span>Property Management</div>
+    <div class="niche-item"><span class="dot"></span>Veterinary Clinics</div>
+    <div class="niche-item"><span class="dot"></span>Accounting & Bookkeeping</div>
+    <div class="niche-item"><span class="dot"></span>Commercial Laundry</div>
+    <div class="niche-item"><span class="dot"></span>Self-Storage Facilities</div>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <p><strong>The sweet spot:</strong> A business that's clearly making good money (trucks, employees, physical locations) but has terrible digital infrastructure. That gap — between their real-world success and their online presence — is where you come in and immediately demonstrate enormous value.</p>
+  </div>
+
+  <h3 class="sub-title">Validate Before You Commit</h3>
+  <p>Run through this checklist for any niche before moving forward. If you can check most of these boxes, you've found a winner.</p>
+
+  <ul class="checklist">
+    <li>There are 20+ businesses in your area or target region</li>
+    <li>Most of them have bad, outdated, or non-existent websites</li>
+    <li>They have few or zero Google reviews — and aren't actively collecting them</li>
+    <li>They're running no ads, or their ads are obviously low quality</li>
+    <li>They clearly make good money (visible assets, staff, locations)</li>
+    <li>A small digital improvement would genuinely, meaningfully help them</li>
+  </ul>
+</div>
+
+<!-- ════════════════════ PHASE 2 DIVIDER ════════════════════ -->
+<div class="section-divider">
+  <div class="phase-number">02</div>
+  <div class="phase-label">Phase Two</div>
+  <h2>Build Your Free<br><span>Deliverable</span></h2>
+  <p>You're not pitching. You're giving. And what you give must be genuinely extraordinary.</p>
+</div>
+
+<!-- ════════════════════ PHASE 2 CONTENT ════════════════════ -->
+<div class="page">
+  <div class="badge">Phase 2 · The Free Work</div>
+  <h2 class="section-title">Give Before You Ask</h2>
+  <p>This is the counterintuitive heart of the entire playbook. You don't reach out and ask if they want free work — that creates friction, sounds suspicious, and kills momentum. Instead, you build the thing first, then show up with a finished product in hand.</p>
+  <p>There's something psychologically powerful about receiving something you didn't ask for, that's clearly high-quality, and that costs you nothing. It creates a sense of reciprocity before you've uttered a single word about money.</p>
+
+  <div class="card accent-left">
+    <h3 class="sub-title" style="margin-top:0;">🔥 The Recommended Approach: Build Them a Website</h3>
+    <p>A beautiful, fully functional website — built specifically for their business — is the single most impressive free deliverable you can offer. Nothing else comes close in terms of perceived value, visual impact, and demonstration of genuine effort.</p>
+    <p style="margin:0;">When a business owner who has a website that looks like it was built in 2009 receives a link to a sleek, modern, mobile-optimised version built specifically for them — with their logo, services, reviews, and contact details — the reaction is almost always immediate and positive. That's your opening.</p>
+  </div>
+
+  <h3 class="sub-title">Research the Business First</h3>
+  <p>Before you build a single thing, spend time understanding the business thoroughly. The website you deliver should feel like it was made by someone who genuinely knows them — not like a generic template with their name dropped in.</p>
+
+  <div class="icon-card-grid">
+    <div class="icon-card">
+      <div class="icon" style="background:rgba(108,71,255,0.1);">🔍</div>
+      <h4>Google Deep Dive</h4>
+      <p>Review their existing website, Google Business Profile, star ratings, and all social channels. Screenshot everything useful.</p>
+    </div>
+    <div class="icon-card">
+      <div class="icon" style="background:rgba(255,107,53,0.1);">🤖</div>
+      <h4>Use Apify</h4>
+      <p>Scrape their website, reviews, and public data to automatically extract services, pricing, team info, and testimonials.</p>
+    </div>
+    <div class="icon-card">
+      <div class="icon" style="background:rgba(0,217,165,0.1);">🕸️</div>
+      <h4>Use Firecrawl</h4>
+      <p>Crawl their existing site to extract all content, structure, and images — then rebuild it better.</p>
+    </div>
+    <div class="icon-card">
+      <div class="icon" style="background:rgba(255,200,0,0.1);">🏆</div>
+      <h4>Study Competitors</h4>
+      <p>Look at the top businesses in their niche and make sure what you build is measurably better than all of them.</p>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">📍</span>
+    <p><strong>Local edge:</strong> Being in the same city as the business gives you an enormous credibility boost. Being able to say "I'm also based here in Dubai" (or wherever you are) makes the outreach feel personal and genuine, not like another templated cold email from overseas.</p>
+  </div>
+
+  <h3 class="sub-title">Quality Standards — Non-Negotiable</h3>
+  <p>If your free deliverable looks like free work, it won't open any doors. Hold yourself to these standards before you send anything.</p>
+
+  <ul class="checklist">
+    <li>You'd be proud to include this in a professional portfolio</li>
+    <li>It looks like something a real agency would charge $2,000–$5,000 for</li>
+    <li>It is tailored specifically to this business — not a generic template</li>
+    <li>It solves a real, visible problem they have right now</li>
+    <li>They could use it immediately, with zero additional work on their end</li>
+  </ul>
+
+  <div class="callout warning">
+    <span class="callout-icon">⚠️</span>
+    <p><strong>Critical warning:</strong> Average free work gets ignored. Genuinely impressive free work gets replies, referrals, and eventually, recurring revenue. There is no shortcut here — do the work properly or don't send it.</p>
+  </div>
+</div>
+
+<!-- ════════════════════ PHASE 3 DIVIDER ════════════════════ -->
+<div class="section-divider">
+  <div class="phase-number">03</div>
+  <div class="phase-label">Phase Three</div>
+  <h2>The Outreach<br><span>Strategy</span></h2>
+  <p>Now that the work is done, it's time to put it in front of the right people — the right way.</p>
+</div>
+
+<!-- ════════════════════ PHASE 3 CONTENT ════════════════════ -->
+<div class="page">
+  <div class="badge">Phase 3 · Outreach</div>
+  <h2 class="section-title">Building Your Target List</h2>
+  <p>Before you send a single email, build a structured list of your best prospects. Identify 10–20 businesses in your chosen niche and do your homework on each one.</p>
+
+  <ul class="checklist">
+    <li>Business name and owner's name (if findable through LinkedIn or their website)</li>
+    <li>Website URL — or note that they don't have one</li>
+    <li>Google Business Profile link and current review count</li>
+    <li>Social media presence quality and activity level</li>
+    <li>One specific, visible problem you can solve for them right now</li>
+    <li>Best contact method: email, phone, Instagram DM, or in-person visit</li>
+  </ul>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <p>Use Apify to scrape Google Maps and local business directories at scale. Export everything to a spreadsheet and work through it systematically — this removes the temptation to cherry-pick and keeps you moving fast.</p>
+  </div>
+
+  <h3 class="sub-title">Build First, Then Reach Out</h3>
+  <p>This bears repeating because it goes against most people's instincts: do not reach out and ask if they want free work. Build the deliverable first, then show it to them. Asking for permission introduces friction and gives them a reason to say no before they've seen anything. Showing a finished product creates immediate desire and makes the conversation much easier to control.</p>
+
+  <div class="divider"></div>
+
+  <h2 class="section-title">The Outreach Emails</h2>
+  <p>Below are three proven email frameworks. Choose the one that fits your personality and situation, personalise every field for that specific business, and send. Never send a generic version — personalisation is what separates "spam" from "this actually looks relevant to me."</p>
+
+  <!-- Email 1 -->
+  <div class="email-card">
+    <div class="email-header">
+      <div class="email-dots">
+        <div class="email-dot" style="background:#FF5F57;"></div>
+        <div class="email-dot" style="background:#FFBD2E;"></div>
+        <div class="email-dot" style="background:#28C840;"></div>
+      </div>
+      <span class="email-header-label">Version 1 — The Straight Shooter</span>
+    </div>
+    <div class="email-subject">
+      <div class="email-subject-label">Subject</div>
+      <div class="email-subject-line">Built you a new website (it's free)</div>
+    </div>
+    <div class="email-body">
+      <p>Hey [Name],</p>
+      <p>I'm [Your Name], based in [City]. I came across [Business Name] and noticed your website could be working harder for you.</p>
+      <p>So I built you a new one. Here it is: [Link]</p>
+      <p>It's completely yours — no strings attached. I'm building my portfolio and your business stood out as one worth working on.</p>
+      <p>Happy to fine-tune anything, or we can jump on a quick 10-minute call to dial it in together.</p>
+      <p>[Your Name]</p>
+      <p><em>P.S. It's mobile-optimised and ready to go live whenever you are.</em></p>
+    </div>
+  </div>
+
+  <!-- Email 2 -->
+  <div class="email-card">
+    <div class="email-header">
+      <div class="email-dots">
+        <div class="email-dot" style="background:#FF5F57;"></div>
+        <div class="email-dot" style="background:#FFBD2E;"></div>
+        <div class="email-dot" style="background:#28C840;"></div>
+      </div>
+      <span class="email-header-label">Version 2 — The Local Play</span>
+    </div>
+    <div class="email-subject">
+      <div class="email-subject-label">Subject</div>
+      <div class="email-subject-line">Also in [City] — made you something</div>
+    </div>
+    <div class="email-body">
+      <p>Hey [Name],</p>
+      <p>I'm [Your Name] — also based here in [City]. I've been helping local businesses sharpen their online presence, and [Business Name] caught my attention.</p>
+      <p>Your work clearly speaks for itself, but your online presence doesn't quite match the quality of what you actually do. So I built you a new website — completely free. Take a look: [Link]</p>
+      <p>No catch, no pitch. Just building real experience with businesses I genuinely respect.</p>
+      <p>[Your Name]</p>
+      <p><em>P.S. I've been building websites and digital systems for [X] years — so this isn't random, and it's not a template.</em></p>
+    </div>
+  </div>
+
+  <!-- Email 3 -->
+  <div class="email-card">
+    <div class="email-header">
+      <div class="email-dots">
+        <div class="email-dot" style="background:#FF5F57;"></div>
+        <div class="email-dot" style="background:#FFBD2E;"></div>
+        <div class="email-dot" style="background:#28C840;"></div>
+      </div>
+      <span class="email-header-label">Version 3 — The Compliment</span>
+    </div>
+    <div class="email-subject">
+      <div class="email-subject-label">Subject</div>
+      <div class="email-subject-line">Your website undersells you — so I fixed it</div>
+    </div>
+    <div class="email-body">
+      <p>Hi [Name],</p>
+      <p>Been researching [niche] businesses in [City] and [Business Name] stood out — [specific compliment, e.g. "your Google reviews are consistently excellent and the photos look great"].</p>
+      <p>One thing I noticed: your website doesn't do justice to what you've built. So I redesigned it for you, for free: [Link]</p>
+      <p>Happy to walk you through what I changed and tweak anything you want in a quick 15-minute call.</p>
+      <p>[Your Name]</p>
+      <p><em>P.S. I also noticed [one quick win — e.g. "your Google Business Profile is missing opening hours — a simple fix that meaningfully helps with local search rankings"].</em></p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Automate Your Follow-Up Sequence</h3>
+  <p>Don't rely on willpower to follow up consistently. Use email automation software to schedule your follow-up sequence in advance, then focus your energy on building the next deliverable — not chasing the last one.</p>
+
+  <p><strong>Recommended tools:</strong> Instantly.co, Lemlist, or Mailshake — all built specifically for cold outreach automation with inbox warmup and deliverability features.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot">D1</div>
+      <div class="timeline-content">
+        <strong>Day 1 — Initial Outreach</strong>
+        <p>Send your chosen email template with the website preview link. Keep it short, specific, and personal.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">D3</div>
+      <div class="timeline-content">
+        <strong>Day 3 — Soft Bump</strong>
+        <p>"Just bumping this up in case it got buried — the website I built for you is still live here: [Link]"</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">D7</div>
+      <div class="timeline-content">
+        <strong>Day 7 — Second Follow-Up</strong>
+        <p>Check in briefly. Mention one additional observation about their business or a quick win you noticed.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">D14</div>
+      <div class="timeline-content">
+        <strong>Day 14 — Third Follow-Up</strong>
+        <p>Keep the tone easy and pressure-free. No urgency, no desperation — just making sure they saw it.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">D28</div>
+      <div class="timeline-content">
+        <strong>Day 28 — Final Touch</strong>
+        <p>"No worries if the timing isn't right — the site is yours to keep regardless. Reach out whenever you're ready." Then move on to the next prospect without guilt.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ PHASE 4 DIVIDER ════════════════════ -->
+<div class="section-divider">
+  <div class="phase-number">04</div>
+  <div class="phase-label">Phase Four</div>
+  <h2>The Upsell<br><span>Path</span></h2>
+  <p>The free work opens the door. Monthly recurring revenue is what walks through it.</p>
+</div>
+
+<!-- ════════════════════ PHASE 4 CONTENT ════════════════════ -->
+<div class="page">
+  <div class="badge">Phase 4 · Revenue</div>
+  <h2 class="section-title">Turning Goodwill Into MRR</h2>
+  <p>Once your free deliverable has been accepted and they've expressed genuine satisfaction, that's when the commercial relationship quietly begins. Don't rush it — let them experience the value first. Then, and only then, introduce a small, affordable add-on that solves one of the pain points they've mentioned.</p>
+
+  <div class="callout success">
+    <span class="callout-icon">✅</span>
+    <p><strong>The right sequence:</strong> Ask how things are going with the website. Ask what's giving them headaches right now. Listen carefully. Then suggest ONE service that directly addresses what they just told you — not your full service menu.</p>
+  </div>
+
+  <h3 class="sub-title">Starter Monthly Recurring Revenue Add-Ons</h3>
+  <p>These are services that are low-friction, easy for clients to say yes to, and genuinely valuable once established. Start with one, deliver it well, then expand.</p>
+
+  <table class="pricing-table">
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Monthly Price</th>
+        <th>What You Deliver</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Website Hosting & Maintenance</td>
+        <td>$50–$300</td>
+        <td>Keep their site live, fast, and updated with no effort on their end</td>
+      </tr>
+      <tr>
+        <td>Monthly Local SEO</td>
+        <td>$50–$500</td>
+        <td>Google Business updates, keyword tracking, content optimisation, local rankings</td>
+      </tr>
+      <tr>
+        <td>AI Chatbot for Website</td>
+        <td>$50–$500</td>
+        <td>Lead capture bot that answers FAQs, books appointments, and routes enquiries 24/7</td>
+      </tr>
+      <tr>
+        <td>Social Media Management</td>
+        <td>$50–$800</td>
+        <td>Scheduled posts, content creation, community engagement, and monthly reporting</td>
+      </tr>
+      <tr>
+        <td>Email Automation Sequences</td>
+        <td>$50–$400</td>
+        <td>Automated follow-ups for leads, booking confirmations, and post-service requests</td>
+      </tr>
+      <tr>
+        <td>Review Generation System</td>
+        <td>$50–$300</td>
+        <td>Automated SMS or email review requests sent after every completed job</td>
+      </tr>
+      <tr>
+        <td>Appointment Booking System</td>
+        <td>$50–$300</td>
+        <td>Online booking with automatic confirmations, reminders, and calendar sync</td>
+      </tr>
+      <tr>
+        <td>Missed Call Text-Back</td>
+        <td>$50–$200</td>
+        <td>Instant automated text sent whenever they miss an incoming phone call</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-title">Price for the Relationship, Not the Profit</h3>
+  <p>For your very first paying client, this is not the time to maximise your margin. Price to make the decision completely easy. A client paying you $150 per month, month after month, with trust fully established, is exponentially more valuable than a prospect hesitating over a $2,000 proposal.</p>
+
+  <div class="card accent-green">
+    <p style="margin:0;"><strong>Pricing guidelines for your first deal:</strong> Keep it under $300/month to start. Offer a simple, no-risk month-to-month agreement — no long contracts, no commitments. Make it so frictionless to say yes that they'd feel strange saying no. You can charge full market rates for every client after this one.</p>
+  </div>
+</div>
+
+<!-- ════════════════════ PHASE 5 DIVIDER ════════════════════ -->
+<div class="section-divider">
+  <div class="phase-number">05</div>
+  <div class="phase-label">Phase Five</div>
+  <h2>Collect the<br><span>Proof</span></h2>
+  <p>Your first client is worth far more than the revenue they pay you — if you extract it correctly.</p>
+</div>
+
+<!-- ════════════════════ PHASE 5 CONTENT ════════════════════ -->
+<div class="page">
+  <div class="badge">Phase 5 · Social Proof</div>
+  <h2 class="section-title">Turning One Client Into Every Future Client</h2>
+  <p>Most people completely drop the ball at this stage. They do solid work, receive a happy client, and move on — leaving enormous value on the table. Your first client is a social proof goldmine. Work it systematically.</p>
+
+  <div class="callout warning">
+    <span class="callout-icon">⚠️</span>
+    <p><strong>The golden moment:</strong> The best time to ask for a testimonial is immediately after they say something positive about your work — in a call, a message, or an email. Don't wait. The enthusiasm fades, life gets busy, and the moment passes.</p>
+  </div>
+
+  <h3 class="sub-title">Getting Powerful Testimonials</h3>
+  <p>Don't just ask if they'd leave a review. Make the path to giving you a testimonial so frictionless that they can do it in 60 seconds, directly from their phone, with no technical effort required.</p>
+
+  <div class="icon-card-grid">
+    <div class="icon-card">
+      <div class="icon" style="background:rgba(108,71,255,0.1);">🎥</div>
+      <h4>Senja (senja.io)</h4>
+      <p>Free tier available. Send a link, they click and record directly in their browser. Automatically builds a shareable wall of testimonials.</p>
+    </div>
+    <div class="icon-card">
+      <div class="icon" style="background:rgba(255,107,53,0.1);">🎤</div>
+      <h4>VideoAsk</h4>
+      <p>Walks them through your questions one at a time on video. Feels like a natural conversation rather than a formal recording session.</p>
+    </div>
+    <div class="icon-card">
+      <div class="icon" style="background:rgba(0,217,165,0.1);">⭐</div>
+      <h4>Testimonial.to</h4>
+      <p>Simple link-based collection for both video and written testimonials. No login required for the client — lowest possible friction.</p>
+    </div>
+  </div>
+
+  <ul class="checklist">
+    <li>Ask for a short written testimonial once they're visibly happy with results</li>
+    <li>Ask if they'd record a 60-second video using one of the tools above</li>
+    <li>Screenshot any positive messages they send you (ask permission first)</li>
+    <li>Ask explicitly if you can use their name and business in your portfolio</li>
+  </ul>
+
+  <h3 class="sub-title">Build a Case Study</h3>
+  <p>Document the entire engagement from start to finish. This becomes your most powerful sales asset for every client that follows — and it gets more effective the more specific it is.</p>
+
+  <ul class="checklist">
+    <li>Screenshot what their situation looked like before you got involved</li>
+    <li>Document precisely what you built or implemented for them</li>
+    <li>Record what changed after — even early qualitative feedback counts</li>
+    <li>Capture before/after comparisons and any measurable metrics available</li>
+  </ul>
+
+  <h3 class="sub-title">Create Your Portfolio Piece</h3>
+  <ul class="checklist">
+    <li>Add the project to your website or online portfolio with full visuals</li>
+    <li>Record a short Loom walkthrough of what you built and why</li>
+    <li>Post about it on LinkedIn, Twitter/X, or Instagram with the client's permission</li>
+    <li>Share it in communities where future clients and referral partners spend time</li>
+  </ul>
+</div>
+
+<!-- ════════════════════ PHASE 6 DIVIDER ════════════════════ -->
+<div class="section-divider">
+  <div class="phase-number">06</div>
+  <div class="phase-label">Phase Six</div>
+  <h2>Scale to Client<br><span>Two and Beyond</span></h2>
+  <p>Your first client changes everything. Now you have proof, confidence, and a repeatable system.</p>
+</div>
+
+<!-- ════════════════════ PHASE 6 CONTENT ════════════════════ -->
+<div class="page">
+  <div class="badge">Phase 6 · Scale</div>
+  <h2 class="section-title">Repeating What Already Works</h2>
+  <p>The playbook doesn't change — it just gets faster. Now that you have a testimonial, a case study, and lived experience of the entire process, every subsequent outreach is stronger, more confident, and more credible than the last.</p>
+
+  <h3 class="sub-title">Step 1 — Ask Client One for a Referral</h3>
+  <p>The easiest client to land next is one that comes from a warm referral. Don't be shy about asking — if you've done great work, most clients are happy to help.</p>
+  <ul class="checklist">
+    <li>Ask directly: "Do you know anyone else who could benefit from something like this?"</li>
+    <li>Offer a small incentive — a discount, a free month, or an extra feature — for any referral that converts</li>
+    <li>Ask if they're part of any business associations or local groups you could be introduced to</li>
+  </ul>
+
+  <h3 class="sub-title">Step 2 — Repeat the Free Value Play</h3>
+  <ul class="checklist">
+    <li>Pick 5 more businesses in the same niche you just validated</li>
+    <li>Use the Anti-Gravity Cloning System to build websites significantly faster than the first one</li>
+    <li>Reach out with more confidence and a real testimonial you can reference</li>
+    <li>Automate your follow-up sequence from day one using Instantly, Lemlist, or Mailshake</li>
+    <li>Rinse and repeat until you have 3–5 paying clients</li>
+  </ul>
+
+  <h3 class="sub-title">Step 3 — Establish Niche Authority</h3>
+  <p>Once you have 2–3 clients in the same niche, you're no longer a generalist — you're a specialist. Start positioning yourself that way.</p>
+  <ul class="checklist">
+    <li>You can now say, with complete legitimacy: "I specialise in [niche]"</li>
+    <li>Create niche-specific content — posts, videos, case studies targeted at that exact industry</li>
+    <li>Join industry-specific communities and associations where your ideal clients gather</li>
+    <li>Build reusable templates and systems that make each new client faster and more profitable</li>
+    <li>Begin raising your prices — you've earned it with real results and real proof</li>
+  </ul>
+
+  <h3 class="sub-title">When to Raise Your Prices</h3>
+
+  <div class="steps">
+    <div class="step">
+      <strong>3+ paying clients with real results</strong>
+      <p>You've proven the model works. Your process is validated and repeatable.</p>
+    </div>
+    <div class="step">
+      <strong>Multiple testimonials and at least one case study</strong>
+      <p>You have social proof that removes risk from the client's perspective.</p>
+    </div>
+    <div class="step">
+      <strong>Confidence in your delivery process</strong>
+      <p>You know how long things take, what pitfalls to avoid, and how to deliver consistently.</p>
+    </div>
+    <div class="step">
+      <strong>Demand starting to outpace your capacity</strong>
+      <p>When you have to turn people away or push timelines back, raise prices.</p>
+    </div>
+    <div class="step">
+      <strong>Deep niche expertise you can clearly demonstrate</strong>
+      <p>You know this industry's problems, language, and needs better than generalists ever will.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ OBJECTIVES ════════════════════ -->
+<div class="page">
+  <div class="badge">The Real Objectives</div>
+  <h2 class="section-title">What Your First Client Is Actually For</h2>
+  <p>Don't lose sight of this. Your first client is not about the money — it never was. It's about four things that will compound for years to come.</p>
+
+  <div class="objectives-grid">
+    <div class="obj-card">
+      <div class="obj-emoji">🧠</div>
+      <div class="obj-title">Experience</div>
+      <div class="obj-text">You will learn more from one real client than from 100 tutorials, courses, or YouTube videos combined. There is no substitute for doing it live.</div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-emoji">💪</div>
+      <div class="obj-title">Confidence</div>
+      <div class="obj-text">Nothing kills imposter syndrome like a real person paying you real money. That moment rewires your entire self-perception as a professional.</div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-emoji">🤝</div>
+      <div class="obj-title">Relationship</div>
+      <div class="obj-text">A $150/month client who fully trusts you is worth more than 10,000 social media followers. That relationship is a foundation, not just revenue.</div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-emoji">📣</div>
+      <div class="obj-title">Social Proof</div>
+      <div class="obj-text">One genuine testimonial opens doors that no amount of self-promotion ever could. It's the difference between asking for trust and showing it already exists.</div>
+    </div>
+  </div>
+
+  <div class="highlight-quote">
+    <p>Pick the niche. Build the thing. <span>Send the message.</span><br>Your first client is closer than you think.</p>
+  </div>
+</div>
+
+<!-- ════════════════════ BACK COVER ════════════════════ -->
+<div class="back-cover">
+  <div style="position:relative;z-index:2;width:100%;max-width:680px;">
+    <h2>Ready to Get<br><span>Started?</span></h2>
+    <p>You now have everything you need. The only thing standing between you and your first client is execution. Three steps. That's it.</p>
+
+    <div class="back-cover-steps">
+      <div class="bcs">
+        <div class="bcs-num">01</div>
+        <div class="bcs-text">Pick your niche today</div>
+      </div>
+      <div class="bcs">
+        <div class="bcs-num">02</div>
+        <div class="bcs-text">Build their website this week</div>
+      </div>
+      <div class="bcs">
+        <div class="bcs-num">03</div>
+        <div class="bcs-text">Send the email tomorrow</div>
+      </div>
+    </div>
+
+    <p style="font-size:14px;color:rgba(255,255,255,0.3);margin-top:50px;">Built by Anti-Gravity · All rights reserved</p>
+  </div>
+</div>
+
+</body>
+</html>
